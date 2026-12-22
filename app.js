@@ -22,6 +22,16 @@ const translations = {
     leadResponseRate:"Процент на отговор от потенциални клиенти", prospectResponseRate:"Процент на отговор от контакти",
     forecastNote:"Прогнозата се базира на целевия оборот, средната стойност на поръчката и процентите на отговор.",
     footerTagline:"ПЛАНИРАЙ ПО-ДОБРЕ. РАСТИ ПО-БЪРЗО.", people:"души", tooltipProspects:"Контакти", tooltipLeads:"Потенциални клиенти", tooltipCustomers:"Клиенти"
+  },
+  es: {
+    pageTitle:"LeadPredictor — Calculadora de campañas", liveCalculation:"Cálculo en tiempo real",
+    language:"Idioma", currency:"Moneda", usd:"Dólar estadounidense", eur:"Euro", gbp:"Libra esterlina", bgn:"Lev búlgaro",
+    campaignStart:"Inicio de campaña", campaignEnd:"Fin de campaña", totalRevenue:"Ingresos objetivo", avgOrderValue:"Valor medio del pedido",
+    autoUpdate:"Tu previsión se actualiza automáticamente", campaignForecast:"PREVISIÓN DE CAMPAÑA", acquisitionFunnel:"Embudo de captación",
+    months:"Meses", prospects:"Contactos", leads:"Clientes potenciales", customers:"Clientes",
+    leadResponseRate:"Tasa de respuesta de clientes potenciales", prospectResponseRate:"Tasa de respuesta de contactos",
+    forecastNote:"Previsión basada en tus ingresos objetivo, el valor medio del pedido y las tasas de respuesta.",
+    footerTagline:"PLANIFICA MEJOR. CRECE MÁS RÁPIDO.", people:"personas", tooltipProspects:"Contactos", tooltipLeads:"Clientes potenciales", tooltipCustomers:"Clientes"
   }
 };
 
@@ -29,10 +39,9 @@ function number(value){ return Number.isFinite(Number(value)) ? Number(value) : 
 function t(key){ return translations[$("language").value]?.[key] || translations.en[key] || key; }
 function applyLanguage(){
   const lang = $("language").value;
-  $("languageFlag").innerHTML = `
-  <img src="https://flagcdn.com/${lang === "bg" ? "bg" : "us"}.svg"
-       width="16" height="16" alt="Flag">
-`;
+  const flagCode = lang === "bg" ? "bg" : lang === "es" ? "es" : "us";
+  $("languageFlag").innerHTML = `<img src="https://flagcdn.com/${flagCode}.svg"
+       width="16" height="16" alt="${flagCode.toUpperCase()} flag">`;
   //$("languageFlag").textContent = lang === "bg" ? "🇧🇬" : "🇺🇸";
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -45,7 +54,7 @@ function applyLanguage(){
 function formatDate(value){
   if(!value) return "";
   const d = new Date(value+"T00:00:00");
-  const locale = $("language").value === "bg" ? "bg-BG" : "en-US";
+  const locale = {en:"en-US", bg:"bg-BG", es:"es-ES"}[$("language").value] || "en-US";
   return new Intl.DateTimeFormat(locale,{month:"short",year:"numeric"}).format(d);
 }
 function update(){
@@ -90,7 +99,8 @@ function drawBars(prospects,leads,customers){
   let count = Math.max(1,Math.min(6,Math.round((end-start)/(1000*60*60*24*30.44))+1));
   if(end < start) count = 1;
   const labels = [];
-  for(let i=0;i<count;i++){ const d = new Date(start); d.setMonth(d.getMonth()+i); labels.push(`${new Intl.DateTimeFormat($("language").value==="bg"?"bg-BG":"en-US",{month:"short"}).format(d)} #${i+1}`); }
+  const locale = {en:"en-US", bg:"bg-BG", es:"es-ES"}[$("language").value] || "en-US";
+  for(let i=0;i<count;i++){ const d = new Date(start); d.setMonth(d.getMonth()+i); labels.push(`${new Intl.DateTimeFormat(locale,{month:"short"}).format(d)} #${i+1}`); }
   const distribution = labels.map((_,i)=>Math.max(1,Math.round(prospects*(0.55+i*0.45/Math.max(1,count-1))/count)));
   distribution.forEach((value,i)=>{
     const row = document.createElement("div"); row.className = "bar-row";
