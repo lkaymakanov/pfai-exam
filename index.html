@@ -4,80 +4,80 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#151e2d">
-  <title>LeadPredictor — Campaign Calculator</title>
+  <title data-i18n="pageTitle">LeadPredictor — Campaign Calculator</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="mobile-header">
       <div class="brand"><span class="brand-mark">↗</span><span>LeadPredictor</span></div>
-      <span class="live-pill"><i></i> Live calculation</span>
+      <span class="live-pill"><i></i> <span data-i18n="liveCalculation">Live calculation</span></span>
     </header>
 
     <aside class="sidebar panel">
       <div class="brand desktop-brand"><span class="brand-mark">↗</span><span>LeadPredictor</span></div>
       <div class="field">
-        <label for="language">Language</label>
+        <label for="language" data-i18n="language">Language</label>
         <div class="select-wrap"><span class="field-icon">🌐</span>
           <select id="language"><option value="en">🇺🇸 English</option><option value="bg">🇧🇬 Български</option></select>
         </div>
       </div>
       <div class="field">
-        <label for="currency">Currency</label>
+        <label for="currency" data-i18n="currency">Currency</label>
         <div class="select-wrap"><span class="field-icon currency-symbol">$</span>
-          <select id="currency"><option value="USD">US Dollar</option><option value="EUR">Euro</option><option value="GBP">British Pound</option><option value="BGN">Bulgarian Lev</option></select>
+          <select id="currency"><option value="USD" data-i18n="usd">US Dollar</option><option value="EUR" data-i18n="eur">Euro</option><option value="GBP" data-i18n="gbp">British Pound</option><option value="BGN" data-i18n="bgn">Bulgarian Lev</option></select>
         </div>
       </div>
       <div class="field">
-        <label for="startDate">Campaign Start</label>
+        <label for="startDate" data-i18n="campaignStart">Campaign Start</label>
         <input id="startDate" type="date" value="2026-05-08">
       </div>
       <div class="field">
-        <label for="endDate">Campaign End</label>
+        <label for="endDate" data-i18n="campaignEnd">Campaign End</label>
         <input id="endDate" type="date" value="2026-11-04">
       </div>
       <div class="field">
-        <label for="revenue">Total Revenue</label>
+        <label for="revenue" data-i18n="totalRevenue">Total Revenue</label>
         <div class="number-wrap"><span class="prefix">$</span><input id="revenue" type="number" min="0" step="100" value="10000"></div>
       </div>
       <div class="field">
-        <label for="orderValue">Avg. Order Value</label>
+        <label for="orderValue" data-i18n="avgOrderValue">Avg. Order Value</label>
         <div class="number-wrap"><span class="prefix">$</span><input id="orderValue" type="number" min="1" step="50" value="1000"></div>
       </div>
-      <div class="sidebar-foot"><span class="status-dot"></span> Your forecast updates automatically</div>
+      <div class="sidebar-foot"><span class="status-dot"></span> <span data-i18n="autoUpdate">Your forecast updates automatically</span></div>
     </aside>
 
     <section class="workspace">
       <div class="top-grid">
         <section class="chart-panel panel">
           <div class="chart-heading">
-            <div><p class="eyebrow">CAMPAIGN FORECAST</p><h1>Acquisition funnel</h1></div>
+            <div><p class="eyebrow" data-i18n="campaignForecast">CAMPAIGN FORECAST</p><h1 data-i18n="acquisitionFunnel">Acquisition funnel</h1></div>
             <span class="chart-period" id="periodLabel">May — Nov 2026</span>
           </div>
           <div class="chart-area">
-            <div class="axis-title">Months</div>
+            <div class="axis-title" data-i18n="months">Months</div>
             <div class="y-labels" id="yLabels"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
             <div class="bars-wrap">
               <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="bars" id="bars"></div>
-              <div class="x-labels"><span>0 people</span><span>20 people</span><span>40 people</span><span>60 people</span><span>80 people</span><span>100 people</span><span>120 people</span></div>
+              <div class="x-labels"><span data-i18n="people0">0 people</span><span data-i18n="people20">20 people</span><span data-i18n="people40">40 people</span><span data-i18n="people60">60 people</span><span data-i18n="people80">80 people</span><span data-i18n="people100">100 people</span><span data-i18n="people120">120 people</span></div>
               <div class="chart-tooltip" id="tooltip"></div>
             </div>
           </div>
-          <div class="legend"><span><i class="legend-prospect"></i> Prospects</span><span><i class="legend-lead"></i> Leads</span><span><i class="legend-customer"></i> Customers</span></div>
+          <div class="legend"><span><i class="legend-prospect"></i> <span data-i18n="prospects">Prospects</span></span><span><i class="legend-lead"></i> <span data-i18n="leads">Leads</span></span><span><i class="legend-customer"></i> <span data-i18n="customers">Customers</span></span></div>
         </section>
 
         <section class="stats-column">
           <article class="stat-card panel prospects">
-            <div class="stat-top"><span class="stat-icon">▣</span><span class="stat-name">Prospects</span><span class="stat-percent" id="prospectPct">100%</span></div>
+            <div class="stat-top"><span class="stat-icon">▣</span><span class="stat-name" data-i18n="prospects">Prospects</span><span class="stat-percent" id="prospectPct">100%</span></div>
             <strong id="prospects">125</strong><div class="progress"><span id="prospectProgress"></span></div>
           </article>
           <article class="stat-card panel leads">
-            <div class="stat-top"><span class="stat-icon">♙</span><span class="stat-name">Leads</span><span class="stat-percent" id="leadPct">20%</span></div>
+            <div class="stat-top"><span class="stat-icon">♙</span><span class="stat-name" data-i18n="leads">Leads</span><span class="stat-percent" id="leadPct">20%</span></div>
             <strong id="leads">25</strong><div class="progress"><span id="leadProgress"></span></div>
           </article>
           <article class="stat-card panel customers">
-            <div class="stat-top"><span class="stat-icon">♜</span><span class="stat-name">Customers</span><span class="stat-percent" id="customerPct">8%</span></div>
+            <div class="stat-top"><span class="stat-icon">♜</span><span class="stat-name" data-i18n="customers">Customers</span><span class="stat-percent" id="customerPct">8%</span></div>
             <strong id="customers">10</strong><div class="progress"><span id="customerProgress"></span></div>
           </article>
         </section>
@@ -85,18 +85,18 @@
 
       <section class="controls-panel panel">
         <div class="range-control">
-          <div class="range-heading"><label for="leadRate">Lead Response Rate</label><output id="leadRateValue">40.00%</output></div>
+          <div class="range-heading"><label for="leadRate" data-i18n="leadResponseRate">Lead Response Rate</label><output id="leadRateValue">40.00%</output></div>
           <input id="leadRate" type="range" min="1" max="100" value="40" step="1">
           <div class="range-ends"><span>1%</span><span>100%</span></div>
         </div>
         <div class="range-control">
-          <div class="range-heading"><label for="prospectRate">Prospect Response Rate</label><output id="prospectRateValue">20.00%</output></div>
+          <div class="range-heading"><label for="prospectRate" data-i18n="prospectResponseRate">Prospect Response Rate</label><output id="prospectRateValue">20.00%</output></div>
           <input id="prospectRate" type="range" min="1" max="100" value="20" step="1">
           <div class="range-ends"><span>1%</span><span>100%</span></div>
         </div>
-        <div class="formula-note"><span class="info-icon">i</span><span>Forecast based on your revenue target, average order value and response rates.</span></div>
+        <div class="formula-note"><span class="info-icon">i</span><span data-i18n="forecastNote">Forecast based on your revenue target, average order value and response rates.</span></div>
       </section>
-      <footer>LEADPREDICTOR <span>•</span> PLAN SMARTER. GROW FASTER.</footer>
+      <footer>LEADPREDICTOR <span>•</span> <span data-i18n="footerTagline">PLAN SMARTER. GROW FASTER.</span></footer>
     </section>
   </main>
   <script src="app.js"></script>

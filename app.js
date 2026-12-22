@@ -1,13 +1,47 @@
 const $ = (id) => document.getElementById(id);
-const controls = ["revenue","orderValue","leadRate","prospectRate","startDate","endDate","currency","language"];
+const controls = ["revenue","orderValue","leadRate","prospectRate","startDate","endDate","currency"];
 const currencySymbols = {USD:"$",EUR:"€",GBP:"£",BGN:"лв"};
-const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+const translations = {
+  en: {
+    pageTitle:"LeadPredictor — Campaign Calculator", liveCalculation:"Live calculation",
+    language:"Language", currency:"Currency", usd:"US Dollar", eur:"Euro", gbp:"British Pound", bgn:"Bulgarian Lev",
+    campaignStart:"Campaign Start", campaignEnd:"Campaign End", totalRevenue:"Total Revenue", avgOrderValue:"Avg. Order Value",
+    autoUpdate:"Your forecast updates automatically", campaignForecast:"CAMPAIGN FORECAST", acquisitionFunnel:"Acquisition funnel",
+    months:"Months", prospects:"Prospects", leads:"Leads", customers:"Customers",
+    leadResponseRate:"Lead Response Rate", prospectResponseRate:"Prospect Response Rate",
+    forecastNote:"Forecast based on your revenue target, average order value and response rates.",
+    footerTagline:"PLAN SMARTER. GROW FASTER.", people:"people", tooltipProspects:"Prospects", tooltipLeads:"Leads", tooltipCustomers:"Customers"
+  },
+  bg: {
+    pageTitle:"LeadPredictor — Калкулатор за кампании", liveCalculation:"Изчисление в реално време",
+    language:"Език", currency:"Валута", usd:"Щатски долар", eur:"Евро", gbp:"Британска лира", bgn:"Български лев",
+    campaignStart:"Начало на кампанията", campaignEnd:"Край на кампанията", totalRevenue:"Целеви оборот", avgOrderValue:"Средна стойност на поръчка",
+    autoUpdate:"Прогнозата се обновява автоматично", campaignForecast:"ПРОГНОЗА ЗА КАМПАНИЯТА", acquisitionFunnel:"Фуния за привличане на клиенти",
+    months:"Месеци", prospects:"Контакти", leads:"Потенциални клиенти", customers:"Клиенти",
+    leadResponseRate:"Процент на отговор от потенциални клиенти", prospectResponseRate:"Процент на отговор от контакти",
+    forecastNote:"Прогнозата се базира на целевия оборот, средната стойност на поръчката и процентите на отговор.",
+    footerTagline:"ПЛАНИРАЙ ПО-ДОБРЕ. РАСТИ ПО-БЪРЗО.", people:"души", tooltipProspects:"Контакти", tooltipLeads:"Потенциални клиенти", tooltipCustomers:"Клиенти"
+  }
+};
 
 function number(value){ return Number.isFinite(Number(value)) ? Number(value) : 0; }
+function t(key){ return translations[$("language").value]?.[key] || translations.en[key] || key; }
+function applyLanguage(){
+  const lang = $("language").value;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if(translations[lang][key]) el.textContent = translations[lang][key];
+  });
+  document.title = t("pageTitle");
+  update();
+}
 function formatDate(value){
   if(!value) return "";
   const d = new Date(value+"T00:00:00");
-  return `${months[d.getMonth()]} ${d.getFullYear()}`;
+  const locale = $("language").value === "bg" ? "bg-BG" : "en-US";
+  return new Intl.DateTimeFormat(locale,{month:"short",year:"numeric"}).format(d);
 }
 function update(){
   const revenue = Math.max(0,number($("revenue").value));
@@ -40,7 +74,6 @@ function update(){
   const symbol = currencySymbols[$("currency").value] || "$";
   document.querySelectorAll(".prefix").forEach(el => el.textContent = symbol);
   $("periodLabel").textContent = `${formatDate($("startDate").value)} — ${formatDate($("endDate").value)}`;
-
   drawBars(prospects,leads,customers);
 }
 function drawBars(prospects,leads,customers){
@@ -52,18 +85,11 @@ function drawBars(prospects,leads,customers){
   let count = Math.max(1,Math.min(6,Math.round((end-start)/(1000*60*60*24*30.44))+1));
   if(end < start) count = 1;
   const labels = [];
-  for(let i=0;i<count;i++){
-    const d = new Date(start); d.setMonth(d.getMonth()+i);
-    labels.push(`${months[d.getMonth()]} #${i+1}`);
-  }
-  $("yLabels").innerHTML = labels.slice().reverse().map((_,i)=>`<span>${labels.length-i}</span>`).join("");
+  for(let i=0;i<count;i++){ const d = new Date(start); d.setMonth(d.getMonth()+i); labels.push(`${new Intl.DateTimeFormat($("language").value==="bg"?"bg-BG":"en-US",{month:"short"}).format(d)} #${i+1}`); }
   const distribution = labels.map((_,i)=>Math.max(1,Math.round(prospects*(0.55+i*0.45/Math.max(1,count-1))/count)));
-  const total = distribution.reduce((a,b)=>a+b,0);
   distribution.forEach((value,i)=>{
-    const row = document.createElement("div");
-    row.className = "bar-row";
-    const bar = document.createElement("div");
-    bar.className = "bar";
+    const row = document.createElement("div"); row.className = "bar-row";
+    const bar = document.createElement("div"); bar.className = "bar";
     bar.style.width = `${Math.min(100,value/max*100)}%`;
     const p = document.createElement("span"); p.className="prospect-part";
     const l = document.createElement("span"); l.className="lead-part";
@@ -74,7 +100,8 @@ function drawBars(prospects,leads,customers){
     c.style.width = `${Math.min(100,customers/Math.max(1,prospects)*100)}%`;
     bar.append(p,l,c); row.append(bar);
     row.addEventListener("mouseenter",()=>{
-      const tip=$("tooltip"); tip.innerHTML=`<strong>${labels[i]}</strong><br>Prospects: ${value.toLocaleString()}<br>Leads: ${Math.round(leads*ratio).toLocaleString()}<br>Customers: ${Math.round(customers*ratio).toLocaleString()}`;
+      const tip=$("tooltip");
+      tip.innerHTML=`<strong>${labels[i]}</strong><br>${t("tooltipProspects")}: ${value.toLocaleString()}<br>${t("tooltipLeads")}: ${Math.round(leads*ratio).toLocaleString()}<br>${t("tooltipCustomers")}: ${Math.round(customers*ratio).toLocaleString()}`;
       tip.classList.add("show");
     });
     row.addEventListener("mouseleave",()=>$("tooltip").classList.remove("show"));
@@ -82,4 +109,5 @@ function drawBars(prospects,leads,customers){
   });
 }
 controls.forEach(id=>$(id).addEventListener("input",update));
-update();
+$("language").addEventListener("change",applyLanguage);
+applyLanguage();
