@@ -29,6 +29,11 @@ function number(value){ return Number.isFinite(Number(value)) ? Number(value) : 
 function t(key){ return translations[$("language").value]?.[key] || translations.en[key] || key; }
 function applyLanguage(){
   const lang = $("language").value;
+  $("languageFlag").innerHTML = `
+  <img src="https://flagcdn.com/${lang === "bg" ? "bg" : "us"}.svg"
+       width="16" height="16" alt="Flag">
+`;
+  //$("languageFlag").textContent = lang === "bg" ? "🇧🇬" : "🇺🇸";
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.dataset.i18n;
